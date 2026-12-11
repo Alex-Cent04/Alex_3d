@@ -28,7 +28,7 @@
       <p><strong>Матеріал:</strong> <span id="product-material"></span></p>
       <p id="product-description"></p>
 
-      <label>Оберіть масштаб:</label>
+      <label id="detail-scale-label">Оберіть масштаб:</label>
       <select id="detail-scale"></select>
 
       <label>Варіант:</label>
@@ -232,6 +232,12 @@ async function loadProductDetails() {
 
     renderThumbs(images);
     renderScales();
+    if (currentProduct.category === "generators") {
+      document.getElementById("detail-scale-label").textContent = "Розміри (Д × Ш × В):";
+    }
+    if (currentProduct.assembledOnly) {
+      document.getElementById("detail-type").innerHTML = '<option value="assembled">Зібрана модель</option>';
+    }
     renderColorVariants();
     renderProductOptions();
     updateDetailPrice();
@@ -438,6 +444,7 @@ function renderThumbs(images) {
   const thumbs = document.getElementById("product-thumbs");
   thumbs.innerHTML = "";
 
+  if (images.length <= 1) return;
   images.forEach((src, index) => {
     const img = document.createElement("img");
     img.src = src;
@@ -468,7 +475,7 @@ function renderColorVariants() {
 
   if (!currentProduct.colorVariants || currentProduct.colorVariants.length === 0) return;
 
-  box.innerHTML = "<h3>Оберіть колір моделі</h3>";
+  box.innerHTML = currentProduct.category === "generators" ? "<h3>Варіант виконання</h3>" : "<h3>Оберіть колір моделі</h3>";
 
   currentProduct.colorVariants.forEach((variant, index) => {
     const btn = document.createElement("button");
@@ -546,14 +553,14 @@ function getSelectedColorVariant() {
 
   if (!active) {
     return {
-      title: "Колір моделі",
+      title: currentProduct.category === "generators" ? "Варіант виконання" : "Колір моделі",
       value: "Не обрано",
       price: 0
     };
   }
 
   return {
-    title: "Колір моделі",
+    title: currentProduct.category === "generators" ? "Варіант виконання" : "Колір моделі",
     value: active.dataset.name,
     price: Number(active.dataset.price || 0)
   };
@@ -698,6 +705,7 @@ function addConfiguredToCart() {
   const scaleSelect = document.getElementById("detail-scale");
   const typeSelect = document.getElementById("detail-type");
   const selectedScale = scaleSelect.options[scaleSelect.selectedIndex];
+  if (!currentProduct || !selectedScale) return;
 
   const scale = selectedScale.value;
   const type = typeSelect.value === "assembled" ? "Зібрана модель" : "Розібрана модель";
@@ -789,7 +797,7 @@ function renderCart() {
         <img src="${item.image}" alt="${item.name}" class="cart-img">
         <div class="cart-item-info">
           <strong>${item.name}</strong>
-          <p>Масштаб: ${item.scale}</p>
+          <p>${String(item.scale).endsWith("мм") ? "Розміри" : "Масштаб"}: ${item.scale}</p>
           <p>${item.type}</p>
           ${item.options && item.options.length ? `<p class="cart-options">${formatOptions(item.options)}</p>` : ""}
           <p>${item.price} грн × ${item.quantity} = ${itemTotal} грн</p>

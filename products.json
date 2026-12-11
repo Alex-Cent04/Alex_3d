@@ -955,5 +955,60 @@
     ],
     "customColorParts": ["Корпус", "Диски"]
     
-  }
+  },
+{
+  "id": "generator1",
+  "category": "generators",
+  "name": "Модель генератора №1",
+  "image": "images/generator1.jpg",
+  "images": [
+    "images/generator1.jpg"
+  ],
+  "material": "PETG",
+  "description": "Декоративна 3D-друкована модель генератора. Колеса обертаються. Постачається зібраною. Можливе виготовлення у більших розмірах за домовленістю; ціна узгоджується окремо.",
+  "scales": [
+    {
+      "scale": "100 × 63 × 58 мм",
+      "assembled": 500
+    }
+  ],
+  "assembledOnly": true,
+  "colorVariants": [
+    {
+      "name": "Одноколірний",
+      "image": "images/generator1.jpg",
+      "price": 0
+    },
+    {
+      "name": "Кольоровий",
+      "image": "images/generator1.jpg",
+      "price": 500
+    }
+  ]
+},
+{
+  "id": "generator2",
+  "category": "generators",
+  "name": "Модель генератора №2",
+  "image": "images/generator2.jpg",
+  "images": [
+    "images/generator2.jpg"
+  ],
+  "material": "PETG",
+  "description": "Декоративна 3D-друкована модель генератора. Колеса обертаються. Постачається зібраною. Можливе виготовлення у більших розмірах за домовленістю; ціна узгоджується окремо.",
+  "scales": [
+    {
+      "scale": "64 × 65 × 50 мм",
+      "assembled": 800
+    }
+  ],
+  "assembledOnly": true,
+  "colorVariants": [
+    {
+      "name": "Кольоровий",
+      "image": "images/generator2.jpg",
+      "price": 0
+    }
+  ]
+}
 ]

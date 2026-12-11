@@ -74,7 +74,7 @@
     </header>
        
     <div class="home-content"><h2>Новинки незабаром</h2><div class="news-grid"><div class="news-card"><img src="images/t16.png" alt="Трактор Т-16"><h3>Трактор Т-16</h3><p>Ще на етапі розробки</p></div><div class="news-card"><img src="images/don1500.png" alt="ДОН-1500"><h3>ДОН-1500</h3><p>Ще на етапі розробки</p></div><div class="news-card"><img src="images/kss26.png" alt="РКС-6"><h3>Причіпний комбайн КСС-2.6</h3><p>На етапі розробки</p></div><div class="news-card"><img src="images/umz6l.png" alt="Трактор ЮМЗ 6л"><h3>Трактор ЮМЗ-6л</h3><p>На етапі розробки</p></div><div class="news-card"><img src="images/t74.png" alt="Трактор Т-74"><h3>Трактор Т-74</h3><p>На етапі розробки</p></div></div></div></section>
-<section id="catalog" class="tab-content"><header class="header"><h1>Каталог моделей техніки</h1><p>Оберіть модель, масштаб та варіант виконання</p><button class="order-btn" onclick="openCart()">🛒 Кошик (<span id="cart-count">0</span>)</button></header><div class="catalog-tabs"><button onclick="showCategory('auto')">Ваше авто по фото</button><button onclick="showCategory('tractors')">Трактори</button><button onclick="showCategory('combines')">Комбайни</button><button onclick="showCategory('trailers')">Причепи</button><button onclick="showCategory('attachments')">Причіпні пристрої</button><button onclick="showCategory('buses')">Автобуси</button><button onclick="showCategory('tanks')">Танки</button></div><main class="products-container" id="products"></main></section>
+<section id="catalog" class="tab-content"><header class="header"><h1>Каталог моделей техніки</h1><p>Оберіть модель, масштаб та варіант виконання</p><button class="order-btn" onclick="openCart()">🛒 Кошик (<span id="cart-count">0</span>)</button></header><div class="catalog-tabs"><button onclick="showCategory('auto')">Ваше авто по фото</button><button onclick="showCategory('tractors')">Трактори</button><button onclick="showCategory('combines')">Комбайни</button><button onclick="showCategory('trailers')">Причепи</button><button onclick="showCategory('attachments')">Причіпні пристрої</button><button onclick="showCategory('buses')">Автобуси</button><button onclick="showCategory('tanks')">Танки</button><button onclick="showCategory('generators')">Генератори</button></div><main class="products-container" id="products"></main></section>
 <section id="about" class="tab-content about-page">
   <div class="about-hero">
     <div class="about-hero-copy">
@@ -398,7 +398,7 @@ function trackEvent(eventName, pageName, productId = "", productName = "") {
 }
     
 let cart=JSON.parse(localStorage.getItem("cart"))||[];let allProducts=[];
-const categoryNames={auto:"Ваше авто по фото",tractors:"Трактори",combines:"Комбайни",trailers:"Причепи",attachments:"Причіпні пристрої",buses:"Автобуси",tanks:"Танки"};
+const categoryNames={auto:"Ваше авто по фото",tractors:"Трактори",combines:"Комбайни",trailers:"Причепи",attachments:"Причіпні пристрої",buses:"Автобуси",tanks:"Танки",generators:"Генератори"};
 function showTab(tabId) {
     document.querySelectorAll(".tab-content").forEach(section => {
         section.classList.remove("active-tab");
